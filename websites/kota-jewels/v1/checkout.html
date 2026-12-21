@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4eee5" />
+    <meta name="description" content="Secure checkout for your Kota jewellery order." />
+    <title>Secure Checkout — KOTA</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="checkout.css" />
+    <script src="shop.js" defer></script>
+    <script src="checkout.js" defer></script>
+  </head>
+  <body class="checkout-page">
+    <a class="skip-link" href="#checkout-main">Skip to checkout</a>
+    <header class="checkout-header">
+      <a href="index.html" class="checkout-back">← Return to shop</a>
+      <a href="index.html" class="checkout-wordmark" aria-label="Kota home">KOTA</a>
+      <div class="secure-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"></path></svg>
+        Secure checkout
+      </div>
+    </header>
+
+    <main id="checkout-main" class="checkout-shell">
+      <section class="checkout-form-column" aria-labelledby="checkout-title">
+        <div class="checkout-intro">
+          <p class="eyebrow">Kota secure checkout</p>
+          <h1 id="checkout-title">Complete<br /><em>your order.</em></h1>
+          <ol class="checkout-progress" aria-label="Checkout progress">
+            <li class="is-current"><span>1</span> Information</li>
+            <li><span>2</span> Shipping</li>
+            <li><span>3</span> Payment</li>
+          </ol>
+        </div>
+
+        <div class="express-checkout">
+          <p>Express checkout</p>
+          <div class="express-grid">
+            <button type="button" class="express-wallet express-apple" data-wallet="Apple Pay">Apple Pay</button>
+            <button type="button" class="express-wallet express-google" data-wallet="Google Pay">Google Pay</button>
+            <button type="button" class="express-wallet express-paypal" data-wallet="PayPal">PayPal</button>
+            <button type="button" class="express-wallet express-shop" data-wallet="Shop Pay">Shop Pay</button>
+          </div>
+          <div class="or-divider"><span>or pay securely with card</span></div>
+        </div>
+
+        <form class="checkout-form" novalidate>
+          <section class="checkout-section" aria-labelledby="contact-title">
+            <div class="checkout-section-heading">
+              <div><span>01</span><h2 id="contact-title">Contact</h2></div>
+              <a href="#contact-email">Already have an account?</a>
+            </div>
+            <label class="field field-full">
+              <span>Email address</span>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+              <small class="field-error"></small>
+            </label>
+            <label class="checkbox-field"><input type="checkbox" name="newsletter" /><span>Email me with new pieces and Kota styling notes</span></label>
+          </section>
+
+          <section class="checkout-section" aria-labelledby="delivery-title">
+            <div class="checkout-section-heading">
+              <div><span>02</span><h2 id="delivery-title">Delivery</h2></div>
+            </div>
+            <div class="field-grid">
+              <label class="field"><span>First name</span><input name="firstName" autocomplete="given-name" required /><small class="field-error"></small></label>
+              <label class="field"><span>Last name</span><input name="lastName" autocomplete="family-name" required /><small class="field-error"></small></label>
+              <label class="field field-full"><span>Address</span><input name="address" autocomplete="street-address" required /><small class="field-error"></small></label>
+              <label class="field field-full"><span>Apartment, suite, etc. <em>Optional</em></span><input name="address2" autocomplete="address-line2" /></label>
+              <label class="field"><span>City</span><input name="city" autocomplete="address-level2" required /><small class="field-error"></small></label>
+              <label class="field"><span>Postcode</span><input name="postcode" autocomplete="postal-code" required placeholder="SW1A 1AA" /><small class="field-error"></small></label>
+              <label class="field field-full"><span>Country / region</span><select name="country" autocomplete="country-name"><option>United Kingdom</option><option>Ireland</option><option>France</option><option>Germany</option><option>United States</option></select></label>
+              <label class="field field-full"><span>Phone <em>Optional, for delivery updates</em></span><input name="phone" type="tel" autocomplete="tel" /></label>
+            </div>
+          </section>
+
+          <fieldset class="checkout-section shipping-options">
+            <legend><span>03</span> Shipping method</legend>
+            <label class="shipping-option">
+              <input type="radio" name="shipping" value="0" checked data-shipping-name="Standard delivery" />
+              <span><strong>Standard delivery</strong><small>2–4 working days · Tracked</small></span><b>Free</b>
+            </label>
+            <label class="shipping-option">
+              <input type="radio" name="shipping" value="7.95" data-shipping-name="Express delivery" />
+              <span><strong>Express delivery</strong><small>Next working day · Order before 2pm</small></span><b>£7.95</b>
+            </label>
+          </fieldset>
+
+          <section class="checkout-section payment-section" aria-labelledby="payment-title">
+            <div class="checkout-section-heading">
+              <div><span>04</span><h2 id="payment-title">Payment</h2></div>
+              <span class="encrypted-note">Encrypted & secure</span>
+            </div>
+            <p class="payment-copy">All transactions are encrypted. Card details should be collected by the selected hosted payment provider—not stored by Kota.</p>
+            <div class="payment-methods">
+              <label class="payment-method is-selected">
+                <input type="radio" name="paymentMethod" value="card" checked />
+                <span>Credit or debit card</span>
+                <span class="card-brands" aria-label="Visa, Mastercard, American Express"><b>VISA</b><b class="mastercard"><i></i><i></i></b><b>AMEX</b></span>
+              </label>
+              <div class="card-fields">
+                <label class="field field-full"><span>Card number</span><div class="card-number-wrap"><input name="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456" required /><span>VISA · MC · AMEX</span></div><small class="field-error"></small></label>
+                <div class="field-grid">
+                  <label class="field"><span>Expiration date</span><input name="expiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM / YY" required /><small class="field-error"></small></label>
+                  <label class="field"><span>Security code</span><input name="cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="CVV" required /><small class="field-error"></small></label>
+                </div>
+                <label class="field field-full"><span>Name on card</span><input name="cardName" autocomplete="cc-name" required /><small class="field-error"></small></label>
+              </div>
+              <label class="payment-method"><input type="radio" name="paymentMethod" value="paypal" /><span>PayPal</span><strong class="paypal-word">PayPal</strong></label>
+              <label class="payment-method"><input type="radio" name="paymentMethod" value="klarna" /><span>Klarna · Pay in 3</span><strong class="klarna-word">Klarna.</strong></label>
+            </div>
+            <p class="provider-note">Apple Pay, Google Pay, Shop Pay, PayPal and Klarna buttons represent hosted-provider entry points in this prototype. No payment is processed.</p>
+          </section>
+
+          <label class="checkbox-field checkout-consent"><input type="checkbox" name="terms" required /><span>I agree to the <a href="#checkout-policies">terms of service and privacy policy</a>.</span></label>
+          <button class="checkout-pay-button" type="submit">Pay <span data-pay-total>£0.00</span></button>
+          <p class="checkout-security"><span>🔒</span> Encrypted, secure checkout · No card details are stored in this demo</p>
+        </form>
+      </section>
+
+      <aside class="checkout-summary" aria-labelledby="summary-title">
+        <div class="summary-inner">
+          <div class="summary-title-row"><h2 id="summary-title">Your order</h2><a href="jewellery.html">Continue shopping</a></div>
+          <div class="summary-items" data-summary-items></div>
+          <form class="discount-form">
+            <label class="visually-hidden" for="discount-code">Discount code</label>
+            <input id="discount-code" name="code" placeholder="Discount code" autocomplete="off" />
+            <button type="submit">Apply</button>
+          </form>
+          <p class="discount-status" aria-live="polite"></p>
+          <div class="summary-totals">
+            <div><span>Subtotal</span><strong data-subtotal>£0.00</strong></div>
+            <div class="discount-line" hidden><span>Discount</span><strong data-discount>−£0.00</strong></div>
+            <div><span>Delivery</span><strong data-delivery>Free</strong></div>
+            <div><span>Estimated tax</span><strong data-tax>Included</strong></div>
+            <div class="summary-total"><span>Total <small>GBP</small></span><strong data-total>£0.00</strong></div>
+          </div>
+          <div class="summary-reassurance">
+            <div><span>↺</span><p><strong>30-day returns</strong><small>Unworn pieces in original packaging</small></p></div>
+            <div><span>◇</span><p><strong>Kota presentation</strong><small>Gift-ready packaging included</small></p></div>
+            <div><span>⌁</span><p><strong>Tracked delivery</strong><small>Email updates from dispatch to arrival</small></p></div>
+          </div>
+          <div class="accepted-payments" aria-label="Accepted payment methods">
+            <span>VISA</span><span>MC</span><span>AMEX</span><span>PayPal</span><span> Pay</span><span>Klarna</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer id="checkout-policies" class="checkout-footer">
+      <span>© 2026 Kota Jewellery</span>
+      <div><a href="#checkout-policies">Privacy policy</a><a href="#checkout-policies">Terms of service</a><a href="mailto:hello@kotajewels.example">Contact</a></div>
+    </footer>
+
+    <dialog class="wallet-dialog">
+      <button type="button" data-close-wallet>Close</button>
+      <p class="eyebrow">Hosted payment</p>
+      <h2 data-wallet-title>Apple Pay</h2>
+      <p>This prototype demonstrates the provider entry point. Production checkout would open the provider’s secure, hosted payment sheet and return an authenticated payment result.</p>
+      <button type="button" data-wallet-cancel>Return to checkout</button>
+    </dialog>
+    <div class="checkout-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -106,6 +106,7 @@ const generatedProducts = Object.entries(catalogueSeeds).flatMap(([category, see
   seeds.map((seed, index) => createCatalogueProduct(category, seed, index)),
 );
 const products = [...baseProducts, ...generatedProducts];
+window.KOTA_PRODUCTS = products;
 
 const cart = JSON.parse(localStorage.getItem("kota-cart") || "[]");
 const wishlist = new Set(JSON.parse(localStorage.getItem("kota-wishlist") || "[]"));
@@ -289,7 +290,7 @@ function setupProduct() {
 
 document.addEventListener("click", (event) => {
   if (event.target.closest(".shop-checkout")) {
-    showShopToast("Checkout connection is a production integration step");
+    window.location.href = "checkout.html";
   }
 
   const add = event.target.closest("[data-add]");

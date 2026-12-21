@@ -129,6 +129,10 @@ function addToBag(name, price) {
   cart.push({ name, price });
   localStorage.setItem("kota-cart", JSON.stringify(cart));
   renderBag();
+
+  document.querySelector(".bag-total button")?.addEventListener("click", () => {
+    window.location.href = "checkout.html";
+  });
   showToast(`${name} added to your bag`);
   if (productDialog.open) productDialog.close();
 }

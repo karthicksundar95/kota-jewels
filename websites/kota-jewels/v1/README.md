@@ -27,6 +27,7 @@ root.
 - 30-product catalogue with 10 necklaces, 10 rings and 10 earrings
 - Category filters, price sorting, wishlist and quick-add
 - Dedicated product pages with sizing, materials, wishlist and cart state
+- Secure-checkout prototype with express wallets, address, delivery and payment flows
 - Reduced-motion treatment
 - Keyboard focus and semantic landmarks
 
