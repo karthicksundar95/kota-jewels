@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4eee5" />
+    <meta name="description" content="Discover a Kota jewellery product, material details, sizing and delivery information." />
+    <title>Jewellery — KOTA</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="shop.css" />
+    <script src="shop.js" defer></script>
+  </head>
+  <body class="shop-page product-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="shop-announcement">Complimentary UK delivery on orders over £75 · 30-day returns</div>
+    <header class="shop-header">
+      <button class="shop-menu" type="button" aria-expanded="false" aria-controls="shop-nav">Menu</button>
+      <a class="shop-wordmark" href="index.html" aria-label="Kota home">KOTA</a>
+      <nav id="shop-nav" class="shop-nav" aria-label="Primary navigation">
+        <a href="jewellery.html">All jewellery</a>
+        <a href="index.html#collections">The edits</a>
+        <a href="index.html#story">Materials</a>
+      </nav>
+      <button class="shop-bag-button" type="button">Bag <span data-bag-count>0</span></button>
+    </header>
+
+    <main id="main" data-product-page>
+      <nav class="breadcrumbs product-breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span>/</span><a href="jewellery.html">All jewellery</a><span>/</span><span data-breadcrumb-name>Product</span>
+      </nav>
+      <section class="product-detail" aria-labelledby="product-title">
+        <div class="product-gallery">
+          <figure class="product-gallery-main"><img data-product-image alt="" /></figure>
+          <div class="product-gallery-notes">
+            <p>01 / Front</p><p data-gallery-caption>Everyday detail</p>
+          </div>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow" data-product-category>Collection</p>
+          <h1 id="product-title" data-product-name>Product</h1>
+          <p class="product-detail-price" data-product-price>£0</p>
+          <p class="product-description" data-product-description></p>
+          <div class="finish-picker">
+            <span>Finish <strong data-finish-name></strong></span>
+            <button type="button" class="finish-swatch is-selected" aria-label="Selected finish" aria-pressed="true"></button>
+          </div>
+          <div class="size-picker" data-size-picker hidden>
+            <div><span>Size</span><button type="button" class="size-guide-button">Size guide</button></div>
+            <div class="size-options" role="group" aria-label="Ring size"></div>
+          </div>
+          <button class="product-add" type="button" data-product-add>Add to bag</button>
+          <p class="product-delivery"><span>●</span> Mock stock available · Dispatch within 2 working days</p>
+          <button class="wishlist-button" type="button" data-wishlist aria-pressed="false">♡ Add to wishlist</button>
+          <div class="product-accordions">
+            <details open><summary>Details & materials</summary><div data-product-details></div></details>
+            <details><summary>Size & fit</summary><p data-product-fit></p></details>
+            <details><summary>Delivery & returns</summary><p>Complimentary UK delivery over £75. Returns are accepted within 30 days on unworn pieces in their original packaging.</p></details>
+            <details><summary>Care</summary><p>Keep away from harsh chemicals and store dry. Use a soft cloth after wear; remove before abrasive or high-impact activity.</p></details>
+          </div>
+        </div>
+      </section>
+      <section class="product-feature-strip">
+        <div><span>01</span><h2>Designed for repeat wear</h2></div>
+        <div><span>02</span><h2>Material details shown clearly</h2></div>
+        <div><span>03</span><h2>Two-year finish promise</h2></div>
+      </section>
+      <section class="related-products">
+        <div><p class="eyebrow">Continue the collection</p><h2>You may also like.</h2></div>
+        <div class="related-grid" data-related-grid></div>
+      </section>
+    </main>
+
+    <footer class="shop-footer">
+      <a class="shop-footer-mark" href="index.html">KOTA</a>
+      <div><a href="index.html#care">Materials & care</a><a href="mailto:hello@kotajewels.example">Contact</a><span>Mock product · confirm specifications before production</span></div>
+    </footer>
+    <div class="shop-toast" role="status" aria-live="polite"></div>
+    <dialog class="size-guide">
+      <button type="button" data-close-size-guide>Close</button>
+      <p class="eyebrow">Kota size guide</p>
+      <h2>Find your fit.</h2>
+      <table><thead><tr><th>UK</th><th>US</th><th>Inner diameter</th></tr></thead><tbody><tr><td>J</td><td>5</td><td>15.7 mm</td></tr><tr><td>L</td><td>6</td><td>16.5 mm</td></tr><tr><td>N</td><td>7</td><td>17.3 mm</td></tr><tr><td>P</td><td>8</td><td>18.1 mm</td></tr></tbody></table>
+    </dialog>
+  </body>
+</html>

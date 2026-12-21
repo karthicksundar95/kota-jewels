@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#9d3e22" />
+    <meta
+      name="description"
+      content="Kota creates sculptural, everyday jewellery in warm metal tones, designed to move with you."
+    />
+    <title>KOTA — Jewellery, Worn Your Way</title>
+    <link rel="preload" href="assets/hero-necklace.jpg" as="image" fetchpriority="high" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement" role="region" aria-label="Announcement">
+      <p>Warm metal jewellery, designed to be worn every day</p>
+      <span aria-hidden="true">The new collection is here</span>
+    </div>
+
+    <header class="site-header">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span>Menu</span>
+      </button>
+      <a class="wordmark" href="#main" aria-label="Kota home">KOTA</a>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="#new">New in</a>
+        <a href="#collections">Collections</a>
+        <a href="#story">Our world</a>
+        <a href="#journal">Journal</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" type="button" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5"></circle>
+            <path d="m15.5 15.5 5 5"></path>
+          </svg>
+        </button>
+        <button class="bag-toggle" type="button" aria-label="Open bag, 0 items">
+          Bag <span class="bag-count" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-panel" aria-hidden="true" inert>
+      <form class="search-form" role="search">
+        <label for="site-search">Search Kota</label>
+        <div>
+          <input id="site-search" name="q" type="search" placeholder="Try “sculpted ring”" />
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <button class="search-close" type="button" aria-label="Close search">Close</button>
+    </div>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Jewellery with presence</p>
+          <h1 id="hero-title">
+            <span>Jewellery</span>
+            <span>that moves</span>
+            <span>with you.</span>
+          </h1>
+          <p class="hero-intro">
+            Sculptural jewellery in warm, tarnish-resistant metal. Made for your
+            rituals, not your jewellery box.
+          </p>
+          <a class="text-link text-link--light" href="#new">
+            Shop new jewellery <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <figure class="hero-media">
+          <img
+            src="assets/hero-necklace.jpg"
+            alt="Woman wearing a silver and gold necklace in warm natural light"
+            width="1200"
+            height="1800"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <span>The Serein Chain</span>
+            <span>Warm silver finish</span>
+          </figcaption>
+        </figure>
+        <a class="hero-scroll" href="#new">
+          Scroll to explore
+          <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <section class="trust-strip" aria-label="Kota qualities">
+        <p>Water-ready</p>
+        <span aria-hidden="true">✳</span>
+        <p>Skin-kind</p>
+        <span aria-hidden="true">✳</span>
+        <p>Designed in London</p>
+        <span aria-hidden="true">✳</span>
+        <p>Two-year finish promise</p>
+      </section>
+
+      <section id="new" class="new-arrivals section-shell" aria-labelledby="new-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Just arrived</p>
+            <h2 id="new-title">The new<br />collection.</h2>
+          </div>
+          <p>
+            Six essential forms. Finished in warm silver and coppered metal,
+            intended to layer, clash and collect.
+          </p>
+        </div>
+
+        <div class="collection-tabs" role="tablist" aria-label="Product collection">
+          <button type="button" role="tab" aria-selected="true" data-collection="all">
+            All jewellery
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-collection="necklaces">
+            Necklaces
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-collection="rings">
+            Rings
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-collection="earrings">
+            Earrings
+          </button>
+        </div>
+
+        <div class="product-rail" aria-live="polite">
+          <article class="product" data-category="necklaces">
+            <button class="product-visual" type="button" data-product="Serein Chain" data-price="68">
+              <img
+                src="assets/sculpture-necklace.jpg"
+                alt="Sculptural chain necklace displayed on a classical bust"
+                width="1080"
+                height="720"
+                loading="lazy"
+              />
+              <span class="product-number">01</span>
+              <span class="product-quick">View piece</span>
+            </button>
+            <div class="product-meta">
+              <div>
+                <h3>Serein Chain</h3>
+                <p>Polished warm silver</p>
+              </div>
+              <p>£68</p>
+            </div>
+            <button class="add-button" type="button" data-product="Serein Chain" data-price="68">
+              Add to bag
+            </button>
+          </article>
+
+          <article class="product" data-category="rings">
+            <button class="product-visual" type="button" data-product="Mora Ring" data-price="52">
+              <img
+                src="assets/silver-ring.jpg"
+                alt="Model wearing a silver beaded ring"
+                width="900"
+                height="1350"
+                loading="lazy"
+              />
+              <span class="product-number">02</span>
+              <span class="product-quick">View piece</span>
+            </button>
+            <div class="product-meta">
+              <div>
+                <h3>Mora Ring</h3>
+                <p>Brushed silver / size M</p>
+              </div>
+              <p>£52</p>
+            </div>
+            <button class="add-button" type="button" data-product="Mora Ring" data-price="52">
+              Add to bag
+            </button>
+          </article>
+
+          <article class="product" data-category="earrings">
+            <button class="product-visual" type="button" data-product="Onda Earrings" data-price="44">
+              <img
+                src="assets/ear-stack.jpg"
+                alt="Sculptural earring and rings worn with a white flower"
+                width="900"
+                height="1350"
+                loading="lazy"
+              />
+              <span class="product-number">03</span>
+              <span class="product-quick">View piece</span>
+            </button>
+            <div class="product-meta">
+              <div>
+                <h3>Onda Earrings</h3>
+                <p>Molten silver pair</p>
+              </div>
+              <p>£44</p>
+            </div>
+            <button class="add-button" type="button" data-product="Onda Earrings" data-price="44">
+              Add to bag
+            </button>
+          </article>
+
+          <article class="product" data-category="necklaces">
+            <button class="product-visual" type="button" data-product="Tala Pendant" data-price="76">
+              <img
+                src="assets/necklace-portrait.jpg"
+                alt="Woman wearing a fine pendant necklace against a pale backdrop"
+                width="900"
+                height="1350"
+                loading="lazy"
+              />
+              <span class="product-number">04</span>
+              <span class="product-quick">View piece</span>
+            </button>
+            <div class="product-meta">
+              <div>
+                <h3>Tala Pendant</h3>
+                <p>Silver / soft copper detail</p>
+              </div>
+              <p>£76</p>
+            </div>
+            <button class="add-button" type="button" data-product="Tala Pendant" data-price="76">
+              Add to bag
+            </button>
+          </article>
+
+          <article class="product" data-category="rings">
+            <button class="product-visual" type="button" data-product="Asha Ring" data-price="58">
+              <img
+                src="assets/bracelet-editorial.jpg"
+                alt="Stack of sculptural rings worn across the hands"
+                width="933"
+                height="1400"
+                loading="lazy"
+              />
+              <span class="product-number">05</span>
+              <span class="product-quick">View piece</span>
+            </button>
+            <div class="product-meta">
+              <div>
+                <h3>Asha Ring</h3>
+                <p>Graphic warm silver</p>
+              </div>
+              <p>£58</p>
+            </div>
+            <button class="add-button" type="button" data-product="Asha Ring" data-price="58">
+              Add to bag
+            </button>
+          </article>
+
+          <article class="product" data-category="earrings">
+            <button class="product-visual" type="button" data-product="Nira Drops" data-price="64">
+              <img
+                src="assets/earring-editorial.jpg"
+                alt="Textured drop earring worn in profile"
+                width="1280"
+                height="853"
+                loading="lazy"
+              />
+              <span class="product-number">06</span>
+              <span class="product-quick">View piece</span>
+            </button>
+            <div class="product-meta">
+              <div>
+                <h3>Nira Drops</h3>
+                <p>Textured silver pair</p>
+              </div>
+              <p>£64</p>
+            </div>
+            <button class="add-button" type="button" data-product="Nira Drops" data-price="64">
+              Add to bag
+            </button>
+          </article>
+        </div>
+        <a class="text-link" href="jewellery.html">Discover all jewellery <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section id="collections" class="collections" aria-labelledby="collections-title">
+        <div class="collections-intro">
+          <p class="eyebrow">Three ways to wear Kota</p>
+          <h2 id="collections-title">Jewellery<br /><em>in real life.</em></h2>
+          <p class="collections-deck">
+            From a close-fitting chain to a piece that enters the room first.
+            Shop by the energy, not just the category.
+          </p>
+        </div>
+        <div class="collection-spread">
+          <a class="collection-editorial collection-editorial--everyday" href="#new">
+            <img src="assets/editorial-portrait.jpg" alt="Close portrait showing layered everyday jewellery" width="900" height="1350" loading="lazy" />
+            <div data-index="01"><span>Everyday</span><h3>The quiet stack</h3><p>Light enough to forget. Distinct enough to notice.</p></div>
+          </a>
+          <a class="collection-editorial collection-editorial--after" href="#new">
+            <img src="assets/still-life.jpg" alt="Jewellery arranged in a sculptural table still life" width="900" height="1125" loading="lazy" />
+            <div data-index="02"><span>After dark</span><h3>After hours</h3><p>Warm metal with a little more voltage.</p></div>
+          </a>
+          <a class="collection-editorial collection-editorial--statement" href="#new">
+            <img src="assets/statement-editorial.jpg" alt="Woman wearing a sculptural statement earring and ornate jewellery" width="933" height="1400" loading="lazy" />
+            <div data-index="03"><span>Statement</span><h3>The main character</h3><p>One piece. No quiet entrance required.</p></div>
+          </a>
+        </div>
+        <a class="text-link text-link--light collection-shop-link" href="#new">Shop all edits <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section id="story" class="material-story" aria-labelledby="story-title">
+        <div class="story-copy">
+          <p class="eyebrow">Made to keep moving</p>
+          <h2 id="story-title">
+            Shower in it.<br />
+            Dance in it.<br />
+            Sleep in it.
+          </h2>
+          <p class="story-intro">
+            Kota’s non-gold core combines resilient 316L steel with considered
+            silver and copper-toned finishes. Designed for daily wear and backed
+            by a two-year finish promise.
+          </p>
+          <a class="text-link text-link--light" href="#care">Read our material notes <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="story-orbit" aria-hidden="true">
+          <p>316L<br />STEEL</p>
+          <div class="orbit-ring"></div>
+          <div class="orbit-ring orbit-ring--inner"></div>
+          <span>SKIN-KIND / WATER-READY / MADE TO LAST</span>
+        </div>
+      </section>
+
+      <section id="journal" class="journal section-shell" aria-labelledby="journal-title">
+        <div class="journal-header">
+          <div>
+            <p class="eyebrow">Kota styling notes / 001</p>
+            <h2 id="journal-title">One piece.<br /><em>Three moods.</em></h2>
+          </div>
+          <p>
+            The Serein Chain, styled three ways. Change the neckline, shift the
+            light and let the same piece tell a different story.
+          </p>
+        </div>
+        <div class="lookbook-spread">
+          <figure class="lookbook-look lookbook-look--soft">
+            <img src="assets/pearl-editorial.jpg" alt="Softly lit portrait with pearl-toned jewellery styling" width="933" height="1400" loading="lazy" />
+            <figcaption><span>01</span><p>Soft / worn close</p></figcaption>
+          </figure>
+          <figure class="lookbook-look lookbook-look--layered">
+            <img src="assets/layered-editorial.jpg" alt="Woman wearing a layered necklace and sculptural earrings" width="933" height="1400" loading="lazy" />
+            <button class="hotspot hotspot--one" type="button" data-product="Serein Chain" data-price="68" aria-label="View Serein Chain"><span>+</span></button>
+            <figcaption><span>02</span><p>Layered / mixed scale</p></figcaption>
+          </figure>
+          <figure class="lookbook-look lookbook-look--sharp">
+            <img src="assets/after-dark-editorial.jpg" alt="Model in ornate evening styling with statement jewellery" width="933" height="1400" loading="lazy" />
+            <figcaption><span>03</span><p>Sharp / after dark</p></figcaption>
+          </figure>
+        </div>
+        <div class="journal-shop-card">
+          <div><span>Featured piece</span><h3>Serein Chain</h3><p>Warm silver finish · £68</p></div>
+          <button class="add-button" type="button" data-product="Serein Chain" data-price="68">Add to bag <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section id="care" class="care-notes" aria-labelledby="care-title">
+        <div>
+          <p class="eyebrow">The useful details</p>
+          <h2 id="care-title">Because beauty<br />should be easy.</h2>
+        </div>
+        <div class="care-grid">
+          <article>
+            <span>01</span>
+            <h3>Wear it often</h3>
+            <p>Designed for handwashing, late nights and the long way home.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Know the material</h3>
+            <p>            Every piece should arrive with its exact metal, finish and care specification.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Keep the promise</h3>
+            <p>A two-year finish guarantee gives your everyday favourites a proper safety net.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="newsletter" aria-labelledby="newsletter-title">
+        <p class="eyebrow">Notes from Kota</p>
+        <h2 id="newsletter-title">New pieces.<br />No noise.</h2>
+        <form class="newsletter-form">
+          <label for="email">Email address</label>
+          <div>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <button type="submit">Join us <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-mark" href="#main" aria-label="Back to top">KOTA</a>
+      <div class="footer-links">
+        <div>
+          <p>Discover</p>
+          <a href="#new">New in</a>
+          <a href="#collections">Collections</a>
+          <a href="#journal">Journal</a>
+        </div>
+        <div>
+          <p>Care</p>
+          <a href="#care">Materials</a>
+          <a href="#care">Jewellery care</a>
+          <a href="mailto:hello@kotajewels.example">Contact</a>
+        </div>
+        <div>
+          <p>Follow</p>
+          <a href="#journal">Instagram</a>
+          <a href="#journal">Pinterest</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>© 2026 Kota Jewellery</p>
+        <p>Terracotta by nature / London by design</p>
+        <span>Privacy &amp; terms</span>
+      </div>
+    </footer>
+
+    <div class="bag-scrim" hidden></div>
+    <aside class="bag-drawer" aria-labelledby="bag-title" aria-hidden="true" inert>
+      <div class="bag-header">
+        <h2 id="bag-title">Your bag <span class="drawer-count">(0)</span></h2>
+        <button class="bag-close" type="button" aria-label="Close bag">Close</button>
+      </div>
+      <div class="bag-items">
+        <div class="bag-empty">
+          <p>Your bag is waiting.</p>
+          <span>Start with one piece worth repeating.</span>
+        </div>
+      </div>
+      <div class="bag-total" hidden>
+        <div><span>Subtotal</span><strong class="subtotal">£0</strong></div>
+        <button type="button">Continue to checkout</button>
+        <p>Taxes included. Delivery calculated at checkout.</p>
+      </div>
+    </aside>
+
+    <dialog class="product-dialog">
+      <button class="dialog-close" type="button" aria-label="Close product details">Close</button>
+      <p class="eyebrow">Kota jewellery</p>
+      <h2 class="dialog-product-name">Serein Chain</h2>
+      <p class="dialog-price">£68</p>
+      <p class="dialog-description">
+        A sculptural daily signature with a softly irregular profile and a polished warm-metal finish.
+      </p>
+      <div class="dialog-materials">
+        <span>316L steel</span>
+        <span>Skin-kind finish</span>
+        <span>2-year promise</span>
+      </div>
+      <button class="dialog-add" type="button">Add to bag</button>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

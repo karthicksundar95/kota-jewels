@@ -1,0 +1,65 @@
+# Kota v1 — Design direction
+
+## Visual thesis
+
+**Terracotta editorial luxury, grounded in real wear.**
+
+Kota v1 avoids yellow-gold luxury conventions. Its world is made from burnt
+clay, warm silver, ivory, ink, sculptural light and close-cropped portraiture.
+Typography behaves like a fashion masthead rather than a catalogue label.
+
+## Audience
+
+UK shoppers looking for expressive, non-gold jewellery that feels considered
+enough for an occasion and resilient enough for ordinary life.
+
+## Primary journey
+
+Discover the world → browse the first collection → inspect a piece → add it
+to the bag → continue toward checkout.
+
+The page also supports product discovery through category tabs and interactive
+lookbook hotspots.
+
+## Hierarchy
+
+1. Establish Kota’s visual and material point of view.
+2. Put product within the first two screens.
+3. Resolve the main purchase anxiety: material durability and trust.
+4. Build desire through balanced product imagery and distinct editorial styling.
+5. Finish with care, ownership and email capture.
+
+## Tokens
+
+- Terracotta: `#9d3e22`
+- Warm terracotta: `#c96e4c`
+- Pale clay: `#e8b99f`
+- Ink: `#231a16`
+- Ivory: `#f4eee5`
+- Paper: `#e8dfd2`
+- Acid accent: `#d7dd8d`
+- Serif: Iowan Old Style / Bodoni 72 / Didot system stack
+- Sans: Helvetica Neue system stack
+
+## Motion
+
+Motion has three jobs:
+
+1. **Desire:** the hero portrait uses restrained pointer-controlled depth,
+   light and image recession to keep the actual jewellery as the subject.
+2. **Continuity:** masked typography, image wipes and native View Transitions
+   connect the hero, catalogue and collection filters.
+3. **Tactility:** desktop product cards use a restrained 3D tilt, while the
+   material story responds to scroll progress.
+
+Mobile uses the static editorial composition. Every motion path is removed under
+`prefers-reduced-motion`, preserving normal content and controls.
+
+## Deliberate exclusions
+
+- No gold gradients
+- No decorative AI blobs
+- No rounded card system
+- No invented reviews, claims or press logos
+- No discount-led permanent hero
+- No personalisation builder until the real range and fulfilment support it
