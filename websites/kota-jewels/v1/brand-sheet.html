@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOTA — Final Brand Sheet</title>
+  <style>
+    :root {
+      --ink: #1b1512;
+      --ivory: #f4eee5;
+      --clay: #9d3e22;
+      --copper: #d48b5d;
+      --gold: #c7a06c;
+      --paper: #e7d8c5;
+      --line: rgba(27,21,18,.24);
+      --serif: "Trajan Pro", Cinzel, Copperplate, "Palatino Linotype", Georgia, serif;
+      --body-serif: Didot, "Bodoni 72", "Iowan Old Style", Georgia, serif;
+      --sans: "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; }
+    svg { display: block; }
+    .sheet-nav { position: sticky; z-index: 10; top: 0; display: flex; justify-content: space-between; padding: 18px 4vw; border-bottom: 1px solid var(--line); background: rgba(244,238,229,.94); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; backdrop-filter: blur(10px); }
+    .sheet-nav a { text-underline-offset: 4px; }
+    .sheet-hero { min-height: 92svh; display: grid; grid-template-columns: 1.25fr .75fr; background: var(--clay); color: var(--ivory); }
+    .hero-lockup { display: flex; align-items: center; justify-content: center; padding: 8vw; }
+    .master-lockup { display: flex; align-items: center; gap: 4.5vw; }
+    .kesa-seal { width: clamp(110px,14vw,210px); color: var(--copper); }
+    .kesa-seal .gem { fill: currentColor; }
+    .kesa-seal .line { fill: none; stroke: currentColor; }
+    .brand-wordmark { display: flex; flex-direction: column; }
+    .brand-wordmark strong { font-family: var(--serif); font-size: clamp(86px, 10.5vw, 170px); font-weight: 400; letter-spacing: .025em; line-height: .78; }
+    .brand-wordmark small { margin-top: 28px; font-size: 9px; letter-spacing: .62em; text-transform: uppercase; }
+    .hero-notes { display: flex; flex-direction: column; justify-content: space-between; padding: 9vw 5vw; background: var(--clay-dark, #682313); }
+    .hero-notes p { margin: 0; max-width: 360px; font-family: var(--body-serif); font-size: clamp(22px,2vw,31px); line-height: 1.28; }
+    .hero-notes span { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .section { padding: 100px 4vw; border-bottom: 1px solid var(--line); }
+    .section-heading { display: grid; grid-template-columns: 1fr .55fr; gap: 7vw; align-items: end; margin-bottom: 58px; }
+    .section-heading h1, .section-heading h2 { margin: 0; font-family: var(--body-serif); font-size: clamp(58px,7vw,112px); font-weight: 400; letter-spacing: -.055em; line-height: .82; }
+    .section-heading p { max-width: 420px; margin: 0; font-family: var(--body-serif); font-size: 21px; line-height: 1.35; }
+    .kicker { margin: 0 0 18px; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .lockup-grid { display: grid; grid-template-columns: 1.15fr .85fr .85fr; border: 1px solid var(--line); }
+    .lockup { min-height: 390px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 35px; }
+    .lockup + .lockup { border-left: 1px solid var(--line); }
+    .lockup-primary { background: var(--clay); color: var(--ivory); }
+    .lockup-reverse { background: var(--ink); color: var(--ivory); }
+    .lockup-mono { background: var(--ivory); color: var(--ink); }
+    .lockup-compact { transform: scale(.74); transform-origin: center; }
+    .lockup .kesa-seal { width: 100px; margin-bottom: 28px; }
+    .lockup strong { font-family: var(--serif); font-size: clamp(54px,6vw,90px); font-weight: 400; letter-spacing: .025em; line-height: .8; }
+    .lockup small { margin-top: 19px; font-size: 8px; letter-spacing: .52em; text-transform: uppercase; }
+    .spec-label { align-self: flex-start; margin-top: auto; font-size: 8px; letter-spacing: .12em; opacity: .65; text-transform: uppercase; }
+    .clearspace-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); border: 1px solid var(--line); }
+    .clearspace-card { min-height: 500px; display: grid; place-items: center; padding: 50px; background: var(--ivory); }
+    .clearspace-box { display: grid; width: min(480px,100%); aspect-ratio: 1.45; place-items: center; border: 1px dashed rgba(27,21,18,.38); outline: 50px solid rgba(157,62,34,.055); }
+    .clearspace-box .master-lockup { gap: 24px; transform: scale(.65); }
+    .clearspace-box .kesa-seal { width: 110px; color: var(--clay); }
+    .clearspace-box .brand-wordmark strong { color: var(--clay); font-size: 110px; }
+    .clearspace-box .brand-wordmark small { color: var(--clay); }
+    .minimum-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .minimum-sizes { display: grid; gap: 42px; }
+    .minimum-row { display: flex; align-items: center; gap: 28px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+    .minimum-row .kesa-seal { width: 24px; color: var(--clay); }
+    .minimum-row:nth-child(2) .kesa-seal { width: 48px; }
+    .minimum-row:nth-child(3) .kesa-seal { width: 84px; }
+    .minimum-row span { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .website-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; }
+    .website-mock { min-height: 420px; overflow: hidden; border: 1px solid var(--line); background: #fff9ef; }
+    .mock-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 92px; padding: 0 28px; background: var(--clay); color: var(--ivory); }
+    .mock-header span { font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .mini-lockup { display: flex; align-items: center; gap: 12px; }
+    .mini-lockup .kesa-seal { width: 34px; color: var(--ivory); }
+    .mini-lockup strong { font-family: var(--serif); font-size: 31px; font-weight: 400; letter-spacing: .04em; }
+    .website-body { display: grid; height: 328px; place-items: center; background: linear-gradient(90deg,#9d3e22 48%, transparent 48%), url("assets/hero-necklace.jpg") 50% 38%/cover; color: var(--ivory); }
+    .website-body strong { font-family: var(--serif); font-size: 45px; font-weight: 400; letter-spacing: .03em; }
+    .shop-header-preview { background: var(--ivory); color: var(--clay); }
+    .shop-header-preview .mini-lockup .kesa-seal { color: var(--clay); }
+    .commerce-body { min-height: 328px; display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; padding: 38px; background: var(--ivory); }
+    .commerce-body div { border: 1px solid var(--line); background: #e8dfd2; }
+    .commerce-body div:first-child { background: url("assets/product-chain-main.jpg") center/cover; }
+    .commerce-body div:nth-child(2) { background: url("assets/product-ring-main.jpg") center/cover; }
+    .commerce-body div:nth-child(3) { background: url("assets/product-earring-main.jpg") center/cover; }
+    .packaging-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2vw; }
+    .packaging-hero, .packaging-side { min-height: 680px; position: relative; overflow: hidden; }
+    .packaging-hero { display: grid; place-items: center; background: #b89a7a; }
+    .box { position: relative; width: 62%; aspect-ratio: 1.35; background: var(--clay); box-shadow: 0 50px 80px rgba(27,21,18,.3); transform: rotate(-8deg); }
+    .box::before { position: absolute; inset: 0; border: 1px solid rgba(244,238,229,.24); content: ""; transform: translate(13px,-13px); }
+    .box-lockup { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 24px; color: var(--copper); text-shadow: 1px 1px rgba(255,220,180,.3), -1px -1px rgba(74,28,18,.55); }
+    .box-lockup .kesa-seal { width: 86px; }
+    .box-lockup strong { font-family: var(--serif); font-size: clamp(52px,5vw,82px); font-weight: 400; letter-spacing: .035em; }
+    .packaging-side { display: grid; grid-template-rows: 1fr 1fr; gap: 2vw; }
+    .tag-card, .pattern-card { position: relative; overflow: hidden; display: grid; place-items: center; }
+    .tag-card { background: var(--clay-dark, #682313); }
+    .jewel-tag { position: relative; display: grid; width: 170px; aspect-ratio: .72; place-items: center; color: var(--clay); background: var(--ivory); clip-path: polygon(0 0,100% 0,100% 88%,50% 100%,0 88%); }
+    .jewel-tag .kesa-seal { width: 70px; color: var(--clay); }
+    .jewel-tag b { position: absolute; bottom: 45px; font-family: var(--serif); font-size: 23px; font-weight: 400; letter-spacing: .08em; }
+    .pattern-card { background: var(--copper); }
+    .pattern-card .kesa-seal { position: absolute; width: 84%; color: var(--clay); opacity: .5; transform: rotate(2deg); }
+    .pattern-card span { position: absolute; right: 24px; bottom: 20px; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; }
+    .digital-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; border: 1px solid var(--line); }
+    .digital-card { min-height: 430px; display: grid; place-items: center; padding: 35px; border-right: 1px solid var(--line); }
+    .digital-card:last-child { border: 0; }
+    .social-avatar { display: grid; width: min(260px,80%); aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--clay); color: var(--copper); }
+    .social-avatar .kesa-seal { width: 58%; }
+    .ad-card { position: relative; width: 100%; height: 100%; min-height: 360px; background: linear-gradient(rgba(27,21,18,.28),rgba(27,21,18,.65)), url("assets/after-dark-editorial.jpg") center/cover; color: var(--ivory); }
+    .ad-card .mini-lockup { position: absolute; top: 25px; left: 25px; }
+    .ad-card p { position: absolute; right: 25px; bottom: 24px; left: 25px; margin: 0; font-family: var(--body-serif); font-size: 34px; line-height: 1; }
+    .watermark-demo { position: relative; width: 100%; min-height: 360px; overflow: hidden; background: url("assets/editorial-portrait.jpg") center/cover; }
+    .watermark-demo .kesa-seal { position: absolute; right: 22px; bottom: 20px; width: 74px; color: rgba(244,238,229,.82); }
+    .rules-grid { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--line); }
+    .rule-card { min-height: 230px; padding: 28px; border-right: 1px solid var(--line); }
+    .rule-card:last-child { border: 0; }
+    .rule-card h3 { margin: 0 0 18px; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .rule-card p { margin: 0; font-family: var(--body-serif); font-size: 18px; line-height: 1.4; }
+    .do-mark { color: #46613a; }
+    .dont-mark { color: #9d2f24; }
+    .sheet-footer { display: flex; justify-content: space-between; gap: 25px; padding: 30px 4vw; background: var(--ink); color: var(--ivory); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    @media (max-width: 900px) {
+      .sheet-hero, .section-heading, .clearspace-stage, .website-grid, .packaging-grid { grid-template-columns: 1fr; }
+      .hero-notes { min-height: 360px; }
+      .master-lockup { flex-direction: column; text-align: center; }
+      .brand-wordmark small { letter-spacing: .42em; }
+      .lockup-grid { grid-template-columns: 1fr; }
+      .lockup + .lockup { border-top: 1px solid var(--line); border-left: 0; }
+      .digital-grid { grid-template-columns: 1fr; }
+      .digital-card { border-right: 0; border-bottom: 1px solid var(--line); }
+      .rules-grid { grid-template-columns: 1fr 1fr; }
+      .rule-card:nth-child(2) { border-right: 0; }
+      .rule-card:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .sheet-footer { flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .sheet-hero { min-height: auto; }
+      .hero-lockup { min-height: 520px; padding: 70px 20px; }
+      .master-lockup { max-width: 100%; }
+      .master-lockup .kesa-seal { width: 92px; }
+      .master-lockup .brand-wordmark strong { font-size: 25vw; }
+      .hero-notes { padding: 60px 22px; }
+      .section { padding: 70px 20px; }
+      .section-heading h1, .section-heading h2 { font-size: 18vw; }
+      .clearspace-card { min-height: 390px; padding: 25px; }
+      .clearspace-box { outline-width: 26px; }
+      .website-body { height: 260px; }
+      .mock-header { padding: 0 14px; }
+      .mock-header > span { font-size: 7px; }
+      .mock-header .mini-lockup strong { font-size: 25px; }
+      .mock-header .mini-lockup .kesa-seal { width: 28px; }
+      .commerce-body { min-height: 260px; padding: 18px; }
+      .packaging-hero { min-height: 430px; }
+      .box { width: 82%; }
+      .box-lockup { gap: 12px; }
+      .box-lockup .kesa-seal { width: 56px; }
+      .box-lockup strong { font-size: 48px; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .rule-card { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="sheet-nav"><span>KOTA / Final identity system</span><a href="index.html">Return to website ↗</a></nav>
+
+  <header class="sheet-hero">
+    <div class="hero-lockup">
+      <div class="master-lockup">
+        <svg class="kesa-seal" viewBox="0 0 160 160" aria-label="Kesa Seal">
+          <path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="2.2"/>
+          <path class="line" d="m80 30 50 50-50 50-50-50Z" stroke-width="1.2"/>
+          <path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/>
+          <path d="m80 56 10 14 14 10-14 10-10 14-10-14-14-10 14-10Z" fill="var(--ivory)"/>
+          <circle cx="80" cy="80" r="7" fill="currentColor"/>
+        </svg>
+        <div class="brand-wordmark"><strong>KOTA</strong><small>Jewellery House</small></div>
+      </div>
+    </div>
+    <div class="hero-notes">
+      <span>Selected identity / Kesa Seal + inscriptional wordmark</span>
+      <p>A four-point setting, an open gateway and a central stone—held beside measured Roman capitals. Majestic without costume. Recognisable without noise.</p>
+      <span>Brand sheet / 2026</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-heading"><div><p class="kicker">01 / Master lockups</p><h1>One mark.<br />Three states.</h1></div><p>The symbol and wordmark are held as a single identity system. Copper is the expression; ivory and ink are the permanent foundations.</p></div>
+    <div class="lockup-grid">
+      <div class="lockup lockup-primary">
+        <div class="lockup-compact">
+          <svg class="kesa-seal" viewBox="0 0 160 160" aria-hidden="true"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="3"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg>
+          <strong>KOTA</strong><small>Jewellery House</small>
+        </div><span class="spec-label">Primary / ivory + copper on clay</span>
+      </div>
+      <div class="lockup lockup-reverse"><svg class="kesa-seal" viewBox="0 0 160 160" aria-hidden="true"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="3"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><strong>KOTA</strong><small>Jewellery House</small><span class="spec-label">Reverse / copper on ink</span></div>
+      <div class="lockup lockup-mono"><svg class="kesa-seal" viewBox="0 0 160 160" aria-hidden="true"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="3"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><strong>KOTA</strong><small>Jewellery House</small><span class="spec-label">Monochrome / emboss + stamp</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><p class="kicker">02 / Construction</p><h2>Space gives<br />the seal authority.</h2></div><p>Never crowd the mark. Clear space equals the width of the inner four-point stone; minimum seal size is 16px digital or 8mm print.</p></div>
+    <div class="clearspace-stage">
+      <div class="clearspace-card"><div class="clearspace-box"><div class="master-lockup"><svg class="kesa-seal" viewBox="0 0 160 160" aria-hidden="true"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="3"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><div class="brand-wordmark"><strong>KOTA</strong><small>Jewellery House</small></div></div></div></div>
+      <div class="clearspace-card minimum-card">
+        <div class="minimum-sizes">
+          <div class="minimum-row"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><span>24px / favicon symbol</span></div>
+          <div class="minimum-row"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="5"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><span>48px / small UI</span></div>
+          <div class="minimum-row"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="3"/><path class="line" d="m80 30 50 50-50 50-50-50Z"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><span>84px / full seal detail</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><p class="kicker">03 / Website placement</p><h2>The house mark<br />at every entry.</h2></div><p>The horizontal lockup owns navigation. The seal alone anchors menus, tabs, seals, loading states and image watermarks.</p></div>
+    <div class="website-grid">
+      <div class="website-mock">
+        <div class="mock-header"><span>New in &nbsp; Collections</span><div class="mini-lockup"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="5"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><strong>KOTA</strong></div><span style="text-align:right">Search &nbsp; Bag</span></div>
+        <div class="website-body"><strong>JEWELLERY / WORN YOUR WAY</strong></div>
+      </div>
+      <div class="website-mock">
+        <div class="mock-header shop-header-preview"><span>All jewellery</span><div class="mini-lockup"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="5"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><strong>KOTA</strong></div><span style="text-align:right">Bag</span></div>
+        <div class="commerce-body"><div></div><div></div><div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><p class="kicker">04 / Packaging & production</p><h2>Foil, emboss,<br />seal, repeat.</h2></div><p>The Kesa Seal belongs on the physical object: box foil, blind emboss, tags, tissue, ribbon, pouches and the clasp backplate.</p></div>
+    <div class="packaging-grid">
+      <div class="packaging-hero">
+        <div class="box"><div class="box-lockup"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="3"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><strong>KOTA</strong></div></div>
+      </div>
+      <div class="packaging-side">
+        <div class="tag-card"><div class="jewel-tag"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="4"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><b>KOTA</b></div></div>
+        <div class="pattern-card"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="2"/><path class="line" d="m80 30 50 50-50 50-50-50Z"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><span>Tissue / ribbon / dust bag repeat</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><p class="kicker">05 / Digital & campaign</p><h2>One seal.<br />Every surface.</h2></div><p>Social avatars and watermarks should use the seal alone. Campaign imagery may carry the full KOTA lockup, not a competing logo treatment.</p></div>
+    <div class="digital-grid">
+      <div class="digital-card"><div class="social-avatar"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="3"/><path class="line" d="m80 30 50 50-50 50-50-50Z"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg></div></div>
+      <div class="digital-card"><div class="ad-card"><div class="mini-lockup"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="4"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg><strong>KOTA</strong></div><p>Objects of attention.<br />Made to stay.</p></div></div>
+      <div class="digital-card"><div class="watermark-demo"><svg class="kesa-seal" viewBox="0 0 160 160"><path class="line" d="M80 8 113 43 152 80 115 115 80 152 45 115 8 80 47 43Z" stroke-width="3"/><path class="gem" d="m80 42 16 22 22 16-22 16-16 22-16-22-22-16 22-16Z"/></svg></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading"><div><p class="kicker">06 / Non-negotiables</p><h2>Protect the<br />ceremony.</h2></div><p>The identity remains luxurious only if it is used with restraint. These rules matter as much as the artwork.</p></div>
+    <div class="rules-grid">
+      <article class="rule-card"><h3 class="do-mark">Do / one colour</h3><p>The logo should always reproduce in one controlled colour state before metallic or foil effects are considered.</p></article>
+      <article class="rule-card"><h3 class="do-mark">Do / preserve proportion</h3><p>The seal and wordmark are never stretched, condensed, outlined, shadowed or separated without an approved lockup.</p></article>
+      <article class="rule-card"><h3 class="dont-mark">Do not / animate the master</h3><p>No rotating seal, shimmer text or perpetual metallic movement. Motion belongs to campaigns, not the identity.</p></article>
+      <article class="rule-card"><h3 class="dont-mark">Do not / decorate it</h3><p>No crowns, unrelated gemstones, sparkle icons, gradients or extra borders around the Kesa Seal.</p></article>
+    </div>
+  </section>
+
+  <footer class="sheet-footer"><span>KOTA / Final identity sheet</span><span>Kesa Seal + Inscriptional KOTA</span><span>Concept system · Trademark and production proof required</span><a href="index.html">Return to website ↗</a></footer>
+</body>
+</html>
