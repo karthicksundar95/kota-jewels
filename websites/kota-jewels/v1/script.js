@@ -86,6 +86,7 @@ function closeBag() {
 }
 
 bagToggle?.addEventListener("click", openBag);
+document.querySelector(".floating-bag")?.addEventListener("click", openBag);
 bagClose?.addEventListener("click", closeBag);
 bagScrim?.addEventListener("click", closeBag);
 
@@ -96,6 +97,7 @@ function renderBag() {
   });
   document.querySelector(".drawer-count").textContent = `(${cart.length})`;
   bagToggle.setAttribute("aria-label", `Open bag, ${cart.length} ${cart.length === 1 ? "item" : "items"}`);
+  document.querySelector(".floating-bag")?.setAttribute("aria-label", `Open bag, ${cart.length} ${cart.length === 1 ? "item" : "items"}`);
   document.querySelector(".subtotal").textContent = `£${total}`;
   bagTotal.hidden = cart.length === 0;
 
@@ -266,6 +268,7 @@ function setBrandProgress() {
   if (!hero) return;
   const progress = Math.max(0, Math.min(1, window.scrollY / Math.max(hero.offsetHeight * 0.72, 1)));
   document.documentElement.style.setProperty("--brand-light-position", `${130 - progress * 180}%`);
+  document.querySelector(".back-to-top")?.classList.toggle("is-visible", window.scrollY > hero.offsetHeight * 0.72);
 }
 
 let scrollFrame = 0;
@@ -276,6 +279,10 @@ window.addEventListener(
     scrollFrame = requestAnimationFrame(() => {
       setMaterialProgress();
       setBrandProgress();
+
+      document.querySelector(".back-to-top")?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      });
       scrollFrame = 0;
     });
   },

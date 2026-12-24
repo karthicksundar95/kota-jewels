@@ -124,6 +124,10 @@ function updateBagCount() {
   document.querySelectorAll("[data-bag-count]").forEach((count) => {
     count.textContent = String(cart.length);
   });
+  document.querySelector(".floating-bag")?.setAttribute(
+    "aria-label",
+    `Open bag, ${cart.length} ${cart.length === 1 ? "item" : "items"}`,
+  );
 }
 
 function openShopBag() {
@@ -180,6 +184,30 @@ function closeShopBag() {
   document.querySelector(".shop-bag-drawer")?.classList.remove("is-open");
   document.querySelector(".shop-bag-scrim")?.classList.remove("is-open");
   document.body.classList.remove("is-locked");
+}
+
+function injectFloatingUtilities() {
+  const utilities = document.createElement("div");
+  utilities.className = "floating-utilities";
+  utilities.setAttribute("aria-label", "Page utilities");
+  utilities.innerHTML = `
+    <button class="floating-bag floating-control" type="button" aria-label="Open bag">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+      <span class="floating-count" data-bag-count aria-hidden="true">${cart.length}</span>
+    </button>
+    <button class="back-to-top floating-control" type="button" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"></path></svg>
+    </button>
+  `;
+  document.body.append(utilities);
+  utilities.querySelector(".floating-bag").addEventListener("click", openShopBag);
+  utilities.querySelector(".back-to-top").addEventListener("click", () => window.scrollTo({
+    top: 0,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  }));
+  const update = () => utilities.querySelector(".back-to-top").classList.toggle("is-visible", scrollY > innerHeight * 0.55);
+  addEventListener("scroll", update, { passive: true });
+  update();
 }
 
 function addProduct(product) {
@@ -329,6 +357,7 @@ document.querySelector(".shop-menu")?.addEventListener("click", (event) => {
 setupCatalogue();
 setupProduct();
 updateBagCount();
+injectFloatingUtilities();
 document.querySelector(".shop-bag-button")?.addEventListener("click", openShopBag);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeShopBag();
