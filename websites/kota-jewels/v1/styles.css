@@ -510,6 +510,7 @@ input:focus-visible {
   letter-spacing: -.045em;
   text-transform: none;
   pointer-events: none;
+  padding-bottom: .18em;
 }
 
 .hero h1 span {
@@ -528,6 +529,8 @@ input:focus-visible {
   margin-left: 16%;
   font-style: italic;
   letter-spacing: -.035em;
+  line-height: .84;
+  padding-bottom: .12em;
 }
 
 .hero-copy-bottom {
@@ -619,6 +622,8 @@ input:focus-visible {
   margin: 0;
   overflow: hidden;
   box-shadow: none;
+  will-change: transform;
+  transform: translate3d(0, var(--slice-y, 0px), 0);
 }
 
 .hero-layer img {
@@ -634,7 +639,7 @@ input:focus-visible {
   width: 31vw;
   height: 70%;
   clip-path: polygon(17% 0, 100% 0, 100% 100%, 0 100%);
-  transform: none;
+  transform: translate3d(0, var(--slice-y, 0px), 0);
 }
 
 .hero-layer--detail {
@@ -643,7 +648,7 @@ input:focus-visible {
   width: 14vw;
   height: 44%;
   clip-path: polygon(28% 0, 100% 0, 72% 100%, 0 100%);
-  transform: none;
+  transform: translate3d(0, var(--slice-y, 0px), 0);
   border: 0;
 }
 
@@ -1905,11 +1910,13 @@ input:focus-visible {
     max-width: none;
     margin: 0;
     font-size: clamp(66px, 18vw, 88px);
-    line-height: .7;
+    line-height: .74;
   }
 
   .hero h1 span:nth-child(2) {
     margin-left: 5%;
+    line-height: .92;
+    padding-bottom: .15em;
   }
 
   .wordmark {

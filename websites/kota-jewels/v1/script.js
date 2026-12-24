@@ -269,6 +269,10 @@ function setBrandProgress() {
   const progress = Math.max(0, Math.min(1, window.scrollY / Math.max(hero.offsetHeight * 0.72, 1)));
   document.documentElement.style.setProperty("--brand-light-position", `${130 - progress * 180}%`);
   document.querySelector(".back-to-top")?.classList.toggle("is-visible", window.scrollY > hero.offsetHeight * 0.72);
+  if (!reducedMotion.matches) {
+    document.querySelector(".hero-layer--portrait")?.style.setProperty("--slice-y", `${progress * -58}px`);
+    document.querySelector(".hero-layer--detail")?.style.setProperty("--slice-y", `${progress * 46}px`);
+  }
 }
 
 let scrollFrame = 0;
@@ -279,10 +283,6 @@ window.addEventListener(
     scrollFrame = requestAnimationFrame(() => {
       setMaterialProgress();
       setBrandProgress();
-
-      document.querySelector(".back-to-top")?.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
-      });
       scrollFrame = 0;
     });
   },
@@ -290,6 +290,10 @@ window.addEventListener(
 );
 setMaterialProgress();
 setBrandProgress();
+
+document.querySelector(".back-to-top")?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+});
 
 if (!reducedMotion.matches && matchMedia("(pointer: fine)").matches) {
   const heroMedia = document.querySelector(".hero-media");

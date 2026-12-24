@@ -53,6 +53,10 @@
   transition: filter 180ms ease;
 }
 
+.wordmark .brand-lockup__name {
+  background-size: 230% 100%, 100% 100%;
+}
+
 .wordmark,
 .shop-wordmark,
 .checkout-wordmark,
