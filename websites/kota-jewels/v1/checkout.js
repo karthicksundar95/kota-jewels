@@ -1,6 +1,5 @@
 const cartItems = JSON.parse(localStorage.getItem("kota-cart") || "[]");
 const productsByName = new Map((window.KOTA_PRODUCTS || []).flatMap((product) => [[product.name, product], [product.slug, product]]));
-let shippingCost = 0;
 let discount = 0;
 
 function money(value) {
@@ -17,9 +16,22 @@ function resolveItem(item) {
 }
 
 function totals() {
-  const subtotal = cartItems.reduce((sum, item) => sum + Number(item.price), 0);
-  const discountValue = subtotal * discount;
-  return { subtotal, discountValue, total: subtotal - discountValue + shippingCost };
+  const subtotalPence = cartItems.reduce((sum, item) => sum + Math.round(Number(item.price) * 100), 0);
+  const discountPence = Math.round(subtotalPence * discount);
+  const orderPence = subtotalPence - discountPence;
+  const isUk = document.querySelector('[name="country"]').value === "United Kingdom";
+  const standardCost = isUk && orderPence <= 2500 ? 3.95 : 0;
+  const selectedShipping = document.querySelector('input[name="shipping"]:checked');
+  const shippingCost = !cartItems.length ? 0 : selectedShipping.dataset.shippingName === "Standard delivery"
+    ? standardCost
+    : Number(selectedShipping.value);
+  return {
+    subtotal: subtotalPence / 100,
+    discountValue: discountPence / 100,
+    standardCost,
+    shippingCost,
+    total: (orderPence + Math.round(shippingCost * 100)) / 100,
+  };
 }
 
 function renderSummary() {
@@ -43,7 +55,8 @@ function renderSummary() {
   document.querySelector("[data-subtotal]").textContent = money(summary.subtotal);
   document.querySelector("[data-discount]").textContent = `−${money(summary.discountValue)}`;
   document.querySelector(".discount-line").hidden = !discount;
-  document.querySelector("[data-delivery]").textContent = shippingCost ? money(shippingCost) : "Free";
+  document.querySelector("[data-standard-shipping-cost]").textContent = summary.standardCost ? money(summary.standardCost) : "Free";
+  document.querySelector("[data-delivery]").textContent = !cartItems.length ? "—" : summary.shippingCost ? money(summary.shippingCost) : "Free";
   document.querySelector("[data-total]").textContent = money(summary.total);
   document.querySelector("[data-pay-total]").textContent = money(summary.total);
   document.querySelector(".checkout-pay-button").disabled = !cartItems.length;
@@ -59,11 +72,12 @@ document.querySelector("[data-summary-items]").addEventListener("click", (event)
 
 document.querySelectorAll('input[name="shipping"]').forEach((radio) => {
   radio.addEventListener("change", () => {
-    shippingCost = Number(radio.value);
     document.querySelectorAll(".shipping-option").forEach((option) => option.classList.toggle("is-selected", option.contains(radio)));
     renderSummary();
   });
 });
+
+document.querySelector('[name="country"]').addEventListener("change", renderSummary);
 
 document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
   radio.addEventListener("change", () => {

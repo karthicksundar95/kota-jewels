@@ -8,9 +8,9 @@
     <title>Secure Checkout — KOTA</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="checkout.css" />
-    <link rel="stylesheet" href="brand.css?v=3" />
+    <link rel="stylesheet" href="brand.css?v=5" />
     <script src="shop.js" defer></script>
-    <script src="checkout.js" defer></script>
+    <script src="checkout.js?v=2" defer></script>
   </head>
   <body class="checkout-page">
     <a class="skip-link" href="#checkout-main">Skip to checkout</a>
@@ -80,7 +80,7 @@
             <legend><span>03</span> Shipping method</legend>
             <label class="shipping-option">
               <input type="radio" name="shipping" value="0" checked data-shipping-name="Standard delivery" />
-              <span><strong>Standard delivery</strong><small>2–4 working days · Tracked</small></span><b>Free</b>
+              <span><strong>Standard delivery</strong><small>2–4 working days · Tracked · Free on UK orders over £25</small></span><b data-standard-shipping-cost>£3.95</b>
             </label>
             <label class="shipping-option">
               <input type="radio" name="shipping" value="7.95" data-shipping-name="Express delivery" />

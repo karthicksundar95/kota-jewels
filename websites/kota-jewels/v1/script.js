@@ -16,9 +16,15 @@ let lastFocusedElement = null;
 let toastTimer = null;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-document.documentElement.classList.add("pre-motion", "motion-ready");
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => document.documentElement.classList.remove("pre-motion"));
+const announcement = document.querySelector(".announcement");
+const announcementPause = document.querySelector(".announcement-pause");
+announcement.classList.add("is-playing");
+announcementPause.hidden = false;
+announcementPause.addEventListener("click", () => {
+  const isPaused = announcement.classList.toggle("is-paused");
+  announcementPause.setAttribute("aria-pressed", String(isPaused));
+  announcementPause.setAttribute("aria-label", isPaused ? "Resume announcements" : "Pause announcements");
+  announcementPause.textContent = isPaused ? "▶" : "Ⅱ";
 });
 
 function setBodyLock(locked) {
@@ -165,7 +171,7 @@ function showProduct(name, price) {
   }
 }
 
-document.querySelectorAll(".product-visual, .hotspot").forEach((trigger) => {
+document.querySelectorAll(".product-visual").forEach((trigger) => {
   trigger.addEventListener("click", () => {
     showProduct(trigger.dataset.product, Number(trigger.dataset.price));
   });
@@ -230,7 +236,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const revealTargets = document.querySelectorAll(
-  ".section-heading, .collection-tabs, .product, .collections-intro, .collection-shop-link, .story-copy, .journal-header, .journal-shop-card, .care-notes > div, .newsletter > *",
+  ".section-heading, .collection-tabs, .product, .collections-intro, .collection-shop-link, .story-copy, .journal-header, .care-notes > div, .newsletter > *",
 );
 revealTargets.forEach((element) => element.classList.add("reveal"));
 
@@ -253,6 +259,14 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
   revealTargets.forEach((element) => revealObserver.observe(element));
 } else {
   revealTargets.forEach((element) => element.classList.add("is-visible"));
+}
+
+const hero = document.querySelector(".hero");
+if (hero && "IntersectionObserver" in window) {
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    hero.classList.toggle("hero--away", entry.intersectionRatio < 0.5);
+  }, { threshold: 0.5 });
+  heroObserver.observe(hero);
 }
 
 function setMaterialProgress() {

@@ -7,6 +7,7 @@
 Kota v1 avoids yellow-gold luxury conventions. Its world is made from burnt
 clay, warm silver, ivory, ink, sculptural light and close-cropped portraiture.
 Typography behaves like a fashion masthead rather than a catalogue label.
+The hero photography carries a translucent terracotta colour wash.
 
 ## Audience
 
@@ -49,11 +50,11 @@ lookbook hotspots.
 Motion has three jobs:
 
 1. **Desire:** a full-bleed hero portrait uses restrained pointer-controlled
-   depth and layered editorial image planes. A one-time, scroll-linked light
-   pass travels across the KOTA wordmark; it references polished metal rather
-   than chrome glow.
-2. **Continuity:** masked typography, image wipes and native View Transitions
-   connect the hero, catalogue and collection filters.
+   depth and layered editorial image planes. A continuous light pass travels
+   across the header and footer KOTA wordmarks.
+2. **Continuity:** the headline and image slices enter on load and when the
+   hero returns into view; image wipes and native View Transitions connect
+   the catalogue and collection filters.
 3. **Tactility:** desktop product cards use a restrained 3D tilt, while the
    material story responds to scroll progress.
 

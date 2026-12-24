@@ -10,16 +10,35 @@
     />
     <title>KOTA — Jewellery, Worn Your Way</title>
     <link rel="preload" href="assets/hero-necklace.jpg" as="image" fetchpriority="high" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="brand.css?v=3" />
-    <script src="script.js?v=3" defer></script>
+    <link rel="preload" href="assets/fonts/cormorant-garamond-medium.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="assets/fonts/cormorant-garamond-italic.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="brand.css?v=5" />
+    <script src="script.js?v=7" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="announcement" role="region" aria-label="Announcement">
-      <p>Warm metal jewellery, designed to be worn every day</p>
-      <span aria-hidden="true">The new collection is here</span>
+    <div class="announcement" role="region" aria-label="Store announcements">
+      <div class="announcement-viewport" tabindex="0" aria-label="Scroll horizontally to read the announcements">
+        <div class="announcement-track">
+          <div class="announcement-group">
+            <span>Water-ready</span><span class="announcement-star" aria-hidden="true">✳</span>
+            <span>Skin-kind</span><span class="announcement-star" aria-hidden="true">✳</span>
+            <span>Designed in London</span><span class="announcement-star" aria-hidden="true">✳</span>
+            <span>Two-year finish promise</span><span class="announcement-star" aria-hidden="true">✳</span>
+            <span>Free UK standard delivery over £25</span><span class="announcement-star" aria-hidden="true">✳</span>
+          </div>
+          <div class="announcement-group" aria-hidden="true">
+            <span>Water-ready</span><span class="announcement-star">✳</span>
+            <span>Skin-kind</span><span class="announcement-star">✳</span>
+            <span>Designed in London</span><span class="announcement-star">✳</span>
+            <span>Two-year finish promise</span><span class="announcement-star">✳</span>
+            <span>Free UK standard delivery over £25</span><span class="announcement-star">✳</span>
+          </div>
+        </div>
+      </div>
+      <button class="announcement-pause" type="button" aria-label="Pause announcements" aria-pressed="false" hidden>Ⅱ</button>
     </div>
 
     <header class="site-header">
@@ -94,9 +113,9 @@
           <img src="assets/ear-stack.jpg" alt="" width="900" height="1350" />
         </figure>
         <div class="hero-copy">
-          <h1 id="hero-title" aria-label="Every day, not someday">
-            <span>Every day,</span>
-            <span>not someday.</span>
+          <h1 id="hero-title" aria-label="Born from Clay. Shaped by Tradition.">
+            <span>Born from Clay.</span>
+            <span>Shaped by Tradition.</span>
           </h1>
           <div class="hero-copy-bottom">
             <p class="hero-intro">
@@ -116,16 +135,6 @@
           Scroll to explore
           <span aria-hidden="true">↓</span>
         </a>
-      </section>
-
-      <section class="trust-strip" aria-label="Kota qualities">
-        <p>Water-ready</p>
-        <span aria-hidden="true">✳</span>
-        <p>Skin-kind</p>
-        <span aria-hidden="true">✳</span>
-        <p>Designed in London</p>
-        <span aria-hidden="true">✳</span>
-        <p>Two-year finish promise</p>
       </section>
 
       <section id="new" class="new-arrivals section-shell" aria-labelledby="new-title">
@@ -181,7 +190,7 @@
           </article>
 
           <article class="product" data-category="rings">
-            <button class="product-visual" type="button" data-product="Mora Ring" data-price="52">
+            <button class="product-visual" type="button" data-product="Mora Ring" data-price="58">
               <img
                 src="assets/silver-ring.jpg"
                 alt="Model wearing a silver beaded ring"
@@ -197,15 +206,15 @@
                 <h3>Mora Ring</h3>
                 <p>Brushed silver / size M</p>
               </div>
-              <p>£52</p>
+              <p>£58</p>
             </div>
-            <button class="add-button" type="button" data-product="Mora Ring" data-price="52">
+            <button class="add-button" type="button" data-product="Mora Ring" data-price="58">
               Add to bag
             </button>
           </article>
 
           <article class="product" data-category="earrings">
-            <button class="product-visual" type="button" data-product="Onda Earrings" data-price="44">
+            <button class="product-visual" type="button" data-product="Onda Drops" data-price="44">
               <img
                 src="assets/ear-stack.jpg"
                 alt="Sculptural earring and rings worn with a white flower"
@@ -218,12 +227,12 @@
             </button>
             <div class="product-meta">
               <div>
-                <h3>Onda Earrings</h3>
+                <h3>Onda Drops</h3>
                 <p>Molten silver pair</p>
               </div>
               <p>£44</p>
             </div>
-            <button class="add-button" type="button" data-product="Onda Earrings" data-price="44">
+            <button class="add-button" type="button" data-product="Onda Drops" data-price="44">
               Add to bag
             </button>
           </article>
@@ -356,31 +365,29 @@
         <div class="journal-header">
           <div>
             <p class="eyebrow">Kota styling notes / 001</p>
-            <h2 id="journal-title">One piece.<br /><em>Three moods.</em></h2>
+            <h2 id="journal-title">Three pieces.<br /><em>Three moods.</em></h2>
           </div>
           <p>
-            The Serein Chain, styled three ways. Change the neckline, shift the
-            light and let the same piece tell a different story.
+            Three distinct pieces, each with its own character. Explore the
+            details and find the one that speaks to you.
           </p>
         </div>
         <div class="lookbook-spread">
           <figure class="lookbook-look lookbook-look--soft">
-            <img src="assets/pearl-editorial.jpg" alt="Softly lit portrait with pearl-toned jewellery styling" width="933" height="1400" loading="lazy" />
-            <figcaption><span>01</span><p>Soft / worn close</p></figcaption>
+            <img src="assets/product-chain-main.jpg" alt="Layered warm-metal chains with a blue gemstone pendant" width="1400" height="2100" loading="lazy" />
+            <a class="hotspot hotspot--soft" href="product.html?product=serein-chain" aria-label="View Serein Chain"><span aria-hidden="true">+</span></a>
+            <figcaption><span>01</span><p>Serein Chain</p></figcaption>
           </figure>
           <figure class="lookbook-look lookbook-look--layered">
-            <img src="assets/layered-editorial.jpg" alt="Woman wearing a layered necklace and sculptural earrings" width="933" height="1400" loading="lazy" />
-            <button class="hotspot hotspot--one" type="button" data-product="Serein Chain" data-price="68" aria-label="View Serein Chain"><span>+</span></button>
-            <figcaption><span>02</span><p>Layered / mixed scale</p></figcaption>
+            <img src="assets/product-ring-main.jpg" alt="Polished statement ring with pale crystal and warm metal setting" width="1400" height="933" loading="lazy" />
+            <a class="hotspot hotspot--layered" href="product.html?product=mora-ring" aria-label="View Mora Ring"><span aria-hidden="true">+</span></a>
+            <figcaption><span>02</span><p>Mora Ring</p></figcaption>
           </figure>
           <figure class="lookbook-look lookbook-look--sharp">
-            <img src="assets/after-dark-editorial.jpg" alt="Model in ornate evening styling with statement jewellery" width="933" height="1400" loading="lazy" />
-            <figcaption><span>03</span><p>Sharp / after dark</p></figcaption>
+            <img src="assets/product-earring-main.jpg" alt="Warm metal earrings with blue heart-shaped drops" width="1400" height="2100" loading="lazy" />
+            <a class="hotspot hotspot--sharp" href="product.html?product=onda-drops" aria-label="View Onda Drops"><span aria-hidden="true">+</span></a>
+            <figcaption><span>03</span><p>Onda Drops</p></figcaption>
           </figure>
-        </div>
-        <div class="journal-shop-card">
-          <div><span>Featured piece</span><h3>Serein Chain</h3><p>Warm silver finish · £68</p></div>
-          <button class="add-button" type="button" data-product="Serein Chain" data-price="68">Add to bag <span aria-hidden="true">↗</span></button>
         </div>
       </section>
 

@@ -20,6 +20,11 @@ Related 21st.dev references used for the payment layer:
 The implementation is source-owned HTML/CSS/JavaScript adapted to Kota tokens
 and copy. It does not copy another retailer's brand, assets or legal content.
 
+The prototype charges £3.95 for UK standard delivery at £25 or below after
+discounts, and offers it free above £25. Express delivery remains £7.95.
+International standard delivery remains free in the prototype; production
+international rates have not been configured.
+
 ## Production integration boundary
 
 Provider buttons demonstrate Apple Pay, Google Pay, Shop Pay, PayPal and

@@ -6,20 +6,6 @@
   text-decoration: none;
 }
 
-.shop-wordmark .brand-lockup__name,
-.checkout-wordmark .brand-lockup__name {
-  background-image: linear-gradient(
-    180deg,
-    #bd6d50 0%,
-    #963c24 43%,
-    #cf855b 55%,
-    #963c24 100%
-  );
-  filter:
-    drop-shadow(0 1px 0 rgba(255, 222, 193, .4))
-    drop-shadow(0 3px 5px rgba(93, 30, 18, .16));
-}
-
 .brand-lockup__seal {
   width: .78em;
   height: .78em;
@@ -38,47 +24,32 @@
   font-weight: 400;
   letter-spacing: .035em;
   line-height: .72;
-  background:
-    linear-gradient(110deg, transparent 0 38%, rgba(255,255,255,.78) 48%, transparent 58%) 200% 0 / 230% 100% no-repeat,
-    linear-gradient(180deg, #fffdf7 0%, #fff4e7 35%, #d6b59b 52%, #fffaf0 66%, #c98e63 100%);
+}
+
+.wordmark .brand-lockup__name,
+.footer-mark .brand-lockup__name,
+.shop-wordmark .brand-lockup__name,
+.checkout-wordmark .brand-lockup__name,
+.shop-footer-mark .brand-lockup__name {
+  --wordmark-base: #cbb4a1;
+  --wordmark-shine: #fffaf0;
+  color: var(--wordmark-base);
+  background: linear-gradient(100deg, transparent 38%, var(--wordmark-shine) 50%, transparent 62%) 150% 0 / 160% 100% no-repeat var(--wordmark-base);
   background-clip: text;
   -webkit-background-clip: text;
-  background-position:
-    var(--brand-light-position, 130%) 0,
-    0 0;
-  filter:
-    drop-shadow(0 1px 0 rgba(255, 255, 255, .55))
-    drop-shadow(0 4px 7px rgba(35, 17, 10, .2));
   -webkit-text-fill-color: transparent;
-  transition: filter 180ms ease;
+  animation: brand-light-sweep 9s linear infinite;
 }
 
-.wordmark .brand-lockup__name {
-  background:
-    linear-gradient(110deg, transparent 0 40%, rgba(255,255,255,.78) 47%, rgba(224,174,134,.72) 50%, transparent 58%) -180% 0 / 240% 100% no-repeat,
-    linear-gradient(180deg, #fffdf7 0%, #fff4e7 35%, #d6b59b 52%, #fffaf0 66%, #c98e63 100%);
-  animation: header-light-sweep 12.8s cubic-bezier(.22,.65,.18,1) infinite;
+.shop-wordmark .brand-lockup__name,
+.checkout-wordmark .brand-lockup__name {
+  --wordmark-base: #963c24;
+  --wordmark-shine: #f3bb93;
 }
 
-.footer-mark .brand-lockup__name {
-  background:
-    linear-gradient(110deg, transparent 0 40%, rgba(255,255,255,.92) 47%, rgba(224,174,134,.82) 51%, transparent 59%) -180% 0 / 240% 100% no-repeat,
-    linear-gradient(180deg, #fff9ef 0%, #a26b4b 34%, #f6e3cd 52%, #6e3926 68%, #e6c09d 100%);
-  animation: footer-light-sweep 14.5s cubic-bezier(.22,.65,.18,1) infinite;
-}
-
-@keyframes header-light-sweep {
-  0%, 20% { background-position: -180% 0, 0 0; }
-  78%, 100% { background-position: 200% 0, 0 0; }
-}
-
-@keyframes footer-light-sweep {
-  0%, 18% { background-position: -180% 0, 0 0; }
-  80%, 100% { background-position: 200% 0, 0 0; }
-}
-
-.wordmark .brand-lockup__name {
-  background-size: 230% 100%, 100% 100%;
+@keyframes brand-light-sweep {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
 }
 
 .wordmark,
@@ -93,31 +64,10 @@
   -webkit-text-fill-color: currentColor;
 }
 
-.wordmark .brand-lockup__name,
-.shop-wordmark .brand-lockup__name,
-.checkout-wordmark .brand-lockup__name,
-.footer-mark .brand-lockup__name,
-.shop-footer-mark .brand-lockup__name {
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .shop-wordmark,
 .checkout-wordmark {
   font-size: 56px;
   color: var(--clay);
-}
-
-.shop-wordmark .brand-lockup__name,
-.checkout-wordmark .brand-lockup__name {
-  background-image: linear-gradient(
-    180deg,
-    #bd6d50 0%,
-    #963c24 43%,
-    #cf855b 55%,
-    #963c24 100%
-  );
 }
 
 .shop-footer-mark {
@@ -148,6 +98,18 @@
 
 .brand-lockup--reverse .brand-lockup__seal {
   color: #dba08a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark .brand-lockup__name,
+  .footer-mark .brand-lockup__name,
+  .shop-wordmark .brand-lockup__name,
+  .checkout-wordmark .brand-lockup__name,
+  .shop-footer-mark .brand-lockup__name {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
 }
 
 @media (max-width: 760px) {
