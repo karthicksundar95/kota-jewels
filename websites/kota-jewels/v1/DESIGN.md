@@ -31,13 +31,15 @@ lookbook hotspots.
 
 ## Tokens
 
-- Terracotta: `#9d3e22`
-- Warm terracotta: `#c96e4c`
-- Pale clay: `#e8b99f`
-- Ink: `#231a16`
-- Ivory: `#f4eee5`
-- Paper: `#e8dfd2`
-- Acid accent: `#d7dd8d`
+- Burnt clay: `#963c24`
+- Adobe rose: `#bd6d50`
+- Pale earthen clay: `#dba08a`
+- Kiln brown: `#5f281d`
+- Fired ochre: `#cf855b`
+- Ink: `#211713`
+- Parchment ivory: `#f2eadf`
+- Paper clay: `#e5d5c2`
+- Muted mineral sage: `#747b65`
 - Serif: Iowan Old Style / Bodoni 72 / Didot system stack
 - Sans: Helvetica Neue system stack
 
@@ -45,8 +47,10 @@ lookbook hotspots.
 
 Motion has three jobs:
 
-1. **Desire:** the hero portrait uses restrained pointer-controlled depth,
-   light and image recession to keep the actual jewellery as the subject.
+1. **Desire:** a full-bleed hero portrait uses restrained pointer-controlled
+   depth and layered editorial image planes. A one-time, scroll-linked light
+   pass travels across the KOTA wordmark; it references polished metal rather
+   than chrome glow.
 2. **Continuity:** masked typography, image wipes and native View Transitions
    connect the hero, catalogue and collection filters.
 3. **Tactility:** desktop product cards use a restrained 3D tilt, while the
@@ -62,4 +66,7 @@ Mobile uses the static editorial composition. Every motion path is removed under
 - No rounded card system
 - No invented reviews, claims or press logos
 - No discount-led permanent hero
+- No small eyebrow label above the homepage hero headline
+- No split text-panel/image-panel homepage hero; the hero uses one full-bleed
+  photographic field with oversized type and layered editorial image planes
 - No personalisation builder until the real range and fulfilment support it

@@ -261,6 +261,13 @@ function setMaterialProgress() {
   story.style.setProperty("--story-progress", progress.toFixed(3));
 }
 
+function setBrandProgress() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  const progress = Math.max(0, Math.min(1, window.scrollY / Math.max(hero.offsetHeight * 0.72, 1)));
+  document.documentElement.style.setProperty("--brand-light-position", `${130 - progress * 180}%`);
+}
+
 let scrollFrame = 0;
 window.addEventListener(
   "scroll",
@@ -268,12 +275,14 @@ window.addEventListener(
     if (scrollFrame) return;
     scrollFrame = requestAnimationFrame(() => {
       setMaterialProgress();
+      setBrandProgress();
       scrollFrame = 0;
     });
   },
   { passive: true },
 );
 setMaterialProgress();
+setBrandProgress();
 
 if (!reducedMotion.matches && matchMedia("(pointer: fine)").matches) {
   const heroMedia = document.querySelector(".hero-media");

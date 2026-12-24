@@ -24,7 +24,7 @@
   width: .78em;
   height: .78em;
   flex: 0 0 auto;
-  color: var(--copper, #d48b5d);
+  color: var(--clay-ochre, #cf855b);
 }
 
 .brand-lockup__type {
@@ -38,20 +38,19 @@
   font-weight: 400;
   letter-spacing: .035em;
   line-height: .72;
-  background: linear-gradient(
-    180deg,
-    #fffdf7 0%,
-    #fffaf0 36%,
-    #d8c3ad 52%,
-    #fffdf7 66%,
-    #caa88a 100%
-  );
+  background:
+    linear-gradient(110deg, transparent 0 38%, rgba(255,255,255,.78) 48%, transparent 58%) 200% 0 / 230% 100% no-repeat,
+    linear-gradient(180deg, #fffdf7 0%, #fff4e7 35%, #d6b59b 52%, #fffaf0 66%, #c98e63 100%);
   background-clip: text;
   -webkit-background-clip: text;
+  background-position:
+    var(--brand-light-position, 130%) 0,
+    0 0;
   filter:
     drop-shadow(0 1px 0 rgba(255, 255, 255, .55))
     drop-shadow(0 4px 7px rgba(35, 17, 10, .2));
   -webkit-text-fill-color: transparent;
+  transition: filter 180ms ease;
 }
 
 .wordmark,

@@ -11,8 +11,8 @@
     <title>KOTA — Jewellery, Worn Your Way</title>
     <link rel="preload" href="assets/hero-necklace.jpg" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="brand.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="brand.css?v=3" />
+    <script src="script.js?v=3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -67,21 +67,6 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Jewellery with presence</p>
-          <h1 id="hero-title">
-            <span>Jewellery</span>
-            <span>that moves</span>
-            <span>with you.</span>
-          </h1>
-          <p class="hero-intro">
-            Sculptural jewellery in warm, tarnish-resistant metal. Made for your
-            rituals, not your jewellery box.
-          </p>
-          <a class="text-link text-link--light" href="#new">
-            Shop new jewellery <span aria-hidden="true">↗</span>
-          </a>
-        </div>
         <figure class="hero-media">
           <img
             src="assets/hero-necklace.jpg"
@@ -90,11 +75,34 @@
             height="1800"
             fetchpriority="high"
           />
-          <figcaption>
-            <span>The Serein Chain</span>
-            <span>Warm silver finish</span>
-          </figcaption>
+          <div class="hero-wash" aria-hidden="true"></div>
         </figure>
+        <figure class="hero-layer hero-layer--portrait" aria-hidden="true">
+          <img src="assets/editorial-portrait.jpg" alt="" width="900" height="1350" />
+        </figure>
+        <figure class="hero-layer hero-layer--detail" aria-hidden="true">
+          <img src="assets/ear-stack.jpg" alt="" width="900" height="1350" />
+        </figure>
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            <span>Jewellery</span>
+            <span>that moves</span>
+            <span>with you.</span>
+          </h1>
+          <div class="hero-copy-bottom">
+            <p class="hero-intro">
+              Sculptural jewellery in warm, tarnish-resistant metal. Made for your
+              rituals, not your jewellery box.
+            </p>
+            <a class="text-link text-link--light" href="#new">
+              Shop new jewellery <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-caption" aria-hidden="true">
+          <span>The Serein Chain</span>
+          <span>Warm silver finish</span>
+        </div>
         <a class="hero-scroll" href="#new">
           Scroll to explore
           <span aria-hidden="true">↓</span>
