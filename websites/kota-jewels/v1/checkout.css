@@ -21,7 +21,7 @@
 }
 
 .checkout-wordmark {
-  background: linear-gradient(112deg, #6e2d19 3%, #c96e4c 35%, #8b3c24 54%, #e2a280 72%, #6e2d19 100%);
+  background: linear-gradient(112deg, #5f281d 3%, #bd6d50 35%, #963c24 54%, #cf855b 72%, #5f281d 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -284,7 +284,7 @@
 }
 
 .field.has-error input {
-  border-color: #9d2e21;
+  border-color: var(--clay);
 }
 
 .field.has-error .field-error {

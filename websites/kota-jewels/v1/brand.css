@@ -10,10 +10,10 @@
 .checkout-wordmark .brand-lockup__name {
   background-image: linear-gradient(
     180deg,
-    #b45f3c 0%,
-    #8f321d 43%,
-    #d18b62 55%,
-    #9d3e22 100%
+    #bd6d50 0%,
+    #963c24 43%,
+    #cf855b 55%,
+    #963c24 100%
   );
   filter:
     drop-shadow(0 1px 0 rgba(255, 222, 193, .4))
@@ -85,10 +85,10 @@
 .checkout-wordmark .brand-lockup__name {
   background-image: linear-gradient(
     180deg,
-    #b45f3c 0%,
-    #8f321d 43%,
-    #d18b62 55%,
-    #9d3e22 100%
+    #bd6d50 0%,
+    #963c24 43%,
+    #cf855b 55%,
+    #963c24 100%
   );
 }
 
@@ -119,7 +119,7 @@
 }
 
 .brand-lockup--reverse .brand-lockup__seal {
-  color: #e0ae86;
+  color: #dba08a;
 }
 
 @media (max-width: 760px) {

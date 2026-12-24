@@ -26,7 +26,7 @@
 
 .shop-wordmark,
 .shop-footer-mark {
-  background: linear-gradient(112deg, #6e2d19 3%, #c96e4c 35%, #8b3c24 54%, #e2a280 72%, #6e2d19 100%);
+  background: linear-gradient(112deg, #5f281d 3%, #bd6d50 35%, #963c24 54%, #cf855b 72%, #5f281d 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -208,7 +208,7 @@
 .catalogue-card-media img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  filter: sepia(0.15) saturate(0.8);
+  filter: sepia(.42) saturate(.82) hue-rotate(-8deg) contrast(.98);
   transition: transform 800ms var(--ease), filter 400ms ease;
 }
 
@@ -524,7 +524,7 @@
 .product-gallery-main img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  filter: sepia(0.12) saturate(0.82);
+  filter: sepia(.46) saturate(.8) hue-rotate(-8deg) contrast(.98);
   transition: transform 1s var(--ease);
 }
 
@@ -661,7 +661,7 @@
 
 .product-delivery span {
   margin-right: 7px;
-  color: #51704a;
+  color: #747b65;
 }
 
 .wishlist-button {
