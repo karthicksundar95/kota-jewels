@@ -267,7 +267,6 @@ function setBrandProgress() {
   const hero = document.querySelector(".hero");
   if (!hero) return;
   const progress = Math.max(0, Math.min(1, window.scrollY / Math.max(hero.offsetHeight * 0.72, 1)));
-  document.documentElement.style.setProperty("--brand-light-position", `${130 - progress * 180}%`);
   document.querySelector(".back-to-top")?.classList.toggle("is-visible", window.scrollY > hero.offsetHeight * 0.72);
   if (!reducedMotion.matches) {
     document.querySelector(".hero-layer--portrait")?.style.setProperty("--slice-y", `${progress * -58}px`);

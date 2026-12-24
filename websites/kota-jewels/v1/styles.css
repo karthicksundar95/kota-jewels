@@ -15,82 +15,6 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.brand-light-stage {
-  position: relative;
-  display: grid;
-  min-height: min(42vw, 620px);
-  place-items: center;
-  overflow: hidden;
-  background: var(--ink);
-  color: var(--ivory);
-}
-
-.brand-light-stage::before,
-.brand-light-stage::after {
-  position: absolute;
-  content: "";
-  pointer-events: none;
-}
-
-.brand-light-stage::before {
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 48%, rgba(207,133,91,.16), transparent 31%),
-    linear-gradient(90deg, transparent, rgba(244,238,229,.03), transparent);
-}
-
-.brand-light-stage::after {
-  right: 8vw;
-  bottom: 45px;
-  left: 8vw;
-  height: 1px;
-  background: rgba(244,238,229,.18);
-}
-
-.brand-light-stage > .brand-lockup__seal {
-  position: absolute;
-  z-index: 1;
-  top: 22%;
-  width: clamp(60px, 7vw, 110px);
-}
-
-.brand-light-wordmark {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 9vw;
-}
-
-.brand-light-wordmark span {
-  font-family: "Trajan Pro", Cinzel, Copperplate, "Palatino Linotype", Georgia, serif;
-  font-size: clamp(92px, 18vw, 290px);
-  font-weight: 400;
-  letter-spacing: .02em;
-  line-height: .7;
-  background:
-    linear-gradient(110deg, transparent 0 37%, rgba(255,255,255,.92) 47%, rgba(224,174,134,.86) 51%, transparent 61%) -160% 0 / 240% 100% no-repeat,
-    linear-gradient(180deg, #fff9ef 0%, #a26b4b 34%, #f6e3cd 52%, #6e3926 68%, #e6c09d 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: kota-light-sweep 5.8s cubic-bezier(.22,.7,.18,1) infinite;
-}
-
-.brand-light-wordmark small {
-  margin-top: 42px;
-  color: rgba(244,238,229,.68);
-  font-size: 8px;
-  letter-spacing: .62em;
-  text-transform: uppercase;
-}
-
-@keyframes kota-light-sweep {
-  0%, 14% { background-position: -160% 0, 0 0; }
-  72%, 100% { background-position: 200% 0, 0 0; }
-}
-
 @font-face {
   font-family: "Cormorant Garamond";
   font-style: normal;
@@ -1863,14 +1787,6 @@ input:focus-visible {
 
   .floating-control {
     width: 46px;
-  }
-
-  .brand-light-stage {
-    min-height: 92vw;
-  }
-
-  .brand-light-wordmark span {
-    font-size: 23vw;
   }
 
   .announcement {
