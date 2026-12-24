@@ -41,6 +41,7 @@ lookbook hotspots.
 - Paper clay: `#e5d5c2`
 - Muted mineral sage: `#747b65`
 - Serif: Iowan Old Style / Bodoni 72 / Didot system stack
+- Campaign display: Cormorant Garamond (regular, medium and italic; self-hosted)
 - Sans: Helvetica Neue system stack
 
 ## Motion

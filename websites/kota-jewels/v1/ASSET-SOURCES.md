@@ -26,3 +26,4 @@ third-party runtime URLs.
 | `product-ring-main.jpg` | `1605100804763-247f67b3557e` |
 | `product-earring-main.jpg` | `1630019852942-f89202989a59` |
 | `catalogue/` | Cropped concept derivatives of the documented Kota/Unsplash source set |
+| `fonts/cormorant-garamond-*.ttf` | Google Fonts — Cormorant Garamond, SIL Open Font License 1.1 |
