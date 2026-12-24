@@ -355,7 +355,11 @@ input:focus-visible {
   grid-column: 3;
   align-items: center;
   justify-content: flex-end;
+  justify-self: end;
   gap: 24px;
+  padding: 10px 12px;
+  background: rgba(33, 23, 19, .88);
+  color: var(--ivory);
 }
 
 .icon-button {
@@ -602,6 +606,10 @@ input:focus-visible {
 
 .text-link:hover span {
   transform: translate(3px, -3px);
+}
+
+.hero-arrow-mobile {
+  display: none;
 }
 
 .hero-index {
@@ -1850,6 +1858,23 @@ input:focus-visible {
 
   .announcement {
     font-size: 8px;
+  }
+
+  .announcement-star {
+    width: 16px;
+    height: 1px;
+    flex: none;
+    background: var(--clay-pale);
+    font-size: 0;
+  }
+
+  .hero-arrow-desktop,
+  .hero-caption {
+    display: none;
+  }
+
+  .hero-arrow-mobile {
+    display: inline;
   }
 
   .search-toggle {

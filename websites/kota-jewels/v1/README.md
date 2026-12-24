@@ -30,9 +30,12 @@ root.
 - Secure-checkout prototype with express wallets, address, delivery and payment flows
 - Reduced-motion treatment
 - Keyboard focus and semantic landmarks
+- Brand story and clay-care pages with attributed craft imagery and independent jewellery-making videos
 
 ## Production gaps
 
 This is a visual and interaction concept. Product facts, material composition,
 prices, warranty wording, checkout, search, email collection and inventory must
 be connected to verified business systems before launch.
+The story and clay-care pages describe a proposed direction and general craft
+practices, not verified KOTA suppliers, product composition or measured impact.
